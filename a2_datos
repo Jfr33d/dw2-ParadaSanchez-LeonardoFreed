@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172a">
+    <title>Academia Horizonte | Catálogo de cursos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 48px 20px;
+            color: #edf2ff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(74, 112, 220, 0.2), transparent 28rem),
+                linear-gradient(145deg, #0b1020, #151a31 60%, #10172a);
+        }
+
+        main {
+            width: min(100%, 1000px);
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #99adff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.045em;
+        }
+
+        .intro {
+            max-width: 650px;
+            margin: 12px 0 28px;
+            color: #aab5d0;
+            line-height: 1.65;
+        }
+
+        .storage-status {
+            margin-bottom: 22px;
+            padding: 13px 16px;
+            border: 1px solid rgba(89, 205, 157, 0.25);
+            border-radius: 12px;
+            color: #9ce8c7;
+            background: rgba(37, 132, 93, 0.12);
+        }
+
+        .storage-status.error {
+            border-color: rgba(255, 121, 121, 0.3);
+            color: #ffb1b1;
+            background: rgba(166, 49, 49, 0.14);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .metric,
+        .course-card {
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            background: rgba(22, 30, 55, 0.82);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+        }
+
+        .metric {
+            padding: 19px;
+        }
+
+        .metric-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9da9c5;
+            font-size: 0.86rem;
+        }
+
+        .metric strong {
+            font-size: 1.55rem;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 1.25rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .course-card {
+            padding: 18px;
+        }
+
+        .course-category {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            color: #c4ceff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(111, 133, 255, 0.16);
+        }
+
+        .course-card h3 {
+            margin: 0 0 14px;
+            font-size: 1.05rem;
+        }
+
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #aab5d0;
+            font-size: 0.88rem;
+        }
+
+        .course-details strong {
+            color: #edf2ff;
+        }
+
+        .footnote {
+            margin-top: 20px;
+            color: #818da9;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="eyebrow">Academia Horizonte</p>
+        <h1>Catálogo de cursos</h1>
+        <p class="intro">
+            Explora los cursos disponibles. Este ejemplo usa <code>filter</code> para seleccionar,
+            <code>map</code> para preparar la información y <code>reduce</code> para calcular el valor total.
+        </p>
+
+        <p id="storage-status" class="storage-status" role="status"></p>
+
+        <section class="summary" aria-label="Resumen de cursos">
+            <article class="metric">
+                <span class="metric-label">Cursos en el catálogo</span>
+                <strong id="course-count">0</strong>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Cursos disponibles (filter)</span>
+                <strong id="available-count">0</strong>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Valor total (reduce)</span>
+                <strong id="total-value">$0</strong>
+            </article>
+        </section>
+
+        <section aria-labelledby="available-heading">
+            <h2 id="available-heading">Cursos disponibles</h2>
+            <div id="course-list" class="course-grid"></div>
+        </section>
+        <p class="footnote">Los datos del catálogo se guardan en este navegador con localStorage.</p>
+    </main>
+
+    <script>
+        const cursos = [
+            { id: 1, nombre: "Diseño web desde cero", categoria: "Diseño", precio: 89, duracionHoras: 18, disponible: true },
+            { id: 2, nombre: "JavaScript práctico", categoria: "Programación", precio: 129, duracionHoras: 24, disponible: true },
+            { id: 3, nombre: "Fotografía para redes", categoria: "Creatividad", precio: 65, duracionHoras: 12, disponible: false },
+            { id: 4, nombre: "Fundamentos de UX/UI", categoria: "Diseño", precio: 110, duracionHoras: 20, disponible: true },
+            { id: 5, nombre: "Excel para negocios", categoria: "Productividad", precio: 75, duracionHoras: 16, disponible: true },
+            { id: 6, nombre: "Marketing digital", categoria: "Marketing", precio: 140, duracionHoras: 22, disponible: false },
+            { id: 7, nombre: "Introducción a Python", categoria: "Programación", precio: 135, duracionHoras: 26, disponible: true },
+            { id: 8, nombre: "Edición de video", categoria: "Creatividad", precio: 95, duracionHoras: 15, disponible: true }
+        ];
+
+        const estadoAlmacenamiento = document.getElementById("storage-status");
+        let cursosGuardados = cursos;
+
+        try {
+            localStorage.setItem("academiaHorizonteCursos", JSON.stringify(cursos));
+            const datosGuardados = localStorage.getItem("academiaHorizonteCursos");
+
+            if (datosGuardados === null) {
+                throw new Error("No se encontraron datos después de guardarlos.");
+            }
+
+            cursosGuardados = JSON.parse(datosGuardados);
+            estadoAlmacenamiento.textContent =
+                "Datos guardados con JSON.stringify y recuperados con JSON.parse desde localStorage.";
+        } catch (error) {
+            estadoAlmacenamiento.textContent =
+                "No se pudo guardar o leer localStorage. Abre este archivo en un navegador con almacenamiento habilitado.";
+            estadoAlmacenamiento.classList.add("error");
+            console.error("Error al usar localStorage:", error);
+        }
+
+        const cursosDisponibles = cursosGuardados.filter(curso => curso.disponible);
+        const resumenCursos = cursosDisponibles.map(curso => ({
+            nombre: curso.nombre,
+            categoria: curso.categoria,
+            precioTexto: `$${curso.precio.toFixed(2)}`,
+            duracionTexto: `${curso.duracionHoras} horas`
+        }));
+        const valorTotal = cursosDisponibles.reduce(
+            (total, curso) => total + curso.precio,
+            0
+        );
+
+        document.getElementById("course-count").textContent = cursosGuardados.length;
+        document.getElementById("available-count").textContent = cursosDisponibles.length;
+        document.getElementById("total-value").textContent = `$${valorTotal.toFixed(2)}`;
+
+        const listaCursos = document.getElementById("course-list");
+        resumenCursos.forEach(curso => {
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "course-card";
+
+            const categoria = document.createElement("span");
+            categoria.className = "course-category";
+            categoria.textContent = curso.categoria;
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = curso.nombre;
+
+            const detalles = document.createElement("div");
+            detalles.className = "course-details";
+
+            const duracion = document.createElement("span");
+            duracion.textContent = curso.duracionTexto;
+
+            const precio = document.createElement("strong");
+            precio.textContent = curso.precioTexto;
+
+            detalles.append(duracion, precio);
+            tarjeta.append(categoria, nombre, detalles);
+            listaCursos.append(tarjeta);
+        });
+    </script>
+</body>
+</html>
