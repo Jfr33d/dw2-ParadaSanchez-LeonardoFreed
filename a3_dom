@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+  <title>Academia Horizonte | Catálogo interactivo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      color: #edf2ff;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(74, 112, 220, 0.2), transparent 28rem),
+        linear-gradient(145deg, #0b1020, #151a31 60%, #10172a);
+    }
+    main {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #99adff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -0.045em;
+    }
+    .intro {
+      max-width: 650px;
+      margin: 12px 0 28px;
+      color: #aab5d0;
+      line-height: 1.65;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .metric,
+    .course-card,
+    .form-section {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      background: rgba(22, 30, 55, 0.82);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+    }
+    .metric {
+      padding: 19px;
+    }
+    .metric-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #9da9c5;
+      font-size: 0.86rem;
+    }
+    .metric strong {
+      font-size: 1.55rem;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+    }
+    .search-section {
+      margin-bottom: 24px;
+    }
+    .search-section label {
+      display: block;
+      margin-bottom: 8px;
+      color: #9da9c5;
+      font-size: 0.86rem;
+    }
+    #buscador {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 15, 30, 0.6);
+      color: #edf2ff;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    #buscador:focus {
+      outline: none;
+      border-color: #6f85ff;
+      box-shadow: 0 0 0 3px rgba(111, 133, 255, 0.25);
+    }
+    .sin-resultados {
+      color: #aab5d0;
+      padding: 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .course-card {
+      padding: 18px;
+    }
+    .course-category {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #c4ceff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(111, 133, 255, 0.16);
+    }
+    .course-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+    .course-details {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #aab5d0;
+      font-size: 0.88rem;
+    }
+    .course-details strong {
+      color: #edf2ff;
+    }
+    .course-status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .course-status.disponible {
+      color: #9ce8c7;
+      background: rgba(37, 132, 93, 0.22);
+    }
+    .course-status.agotado {
+      color: #ffb1b1;
+      background: rgba(166, 49, 49, 0.2);
+    }
+    .form-section {
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    #form-curso {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .campo label {
+      color: #9da9c5;
+      font-size: 0.86rem;
+    }
+    .campo input[type="text"],
+    .campo input[type="number"] {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 15, 30, 0.6);
+      color: #edf2ff;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .campo input:focus {
+      outline: none;
+      border-color: #6f85ff;
+      box-shadow: 0 0 0 3px rgba(111, 133, 255, 0.25);
+    }
+    .campo input.campo-invalido {
+      border-color: #ff7979;
+    }
+    .error-message {
+      min-height: 1.1em;
+      color: #ffb1b1;
+      font-size: 0.8rem;
+    }
+    .campo-checkbox label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #c7d0ea;
+      font-size: 0.92rem;
+    }
+    #form-curso button {
+      grid-column: 1 / -1;
+      justify-self: start;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6f85ff, #4a70dc);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #form-curso button:hover {
+      filter: brightness(1.08);
+    }
+    .form-status {
+      grid-column: 1 / -1;
+      min-height: 1.2em;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .form-status.success {
+      color: #9ce8c7;
+    }
+    .form-status.error {
+      color: #ffb1b1;
+    }
+    .footnote {
+      margin-top: 20px;
+      color: #818da9;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Academia Horizonte</p>
+    <h1>Catálogo interactivo de cursos</h1>
+    <p class="intro">
+      Este catálogo nace del arreglo de la Actividad 02. Ahora las tarjetas se generan con
+      JavaScript, puedes buscarlas mientras escribes y puedes agregar un curso nuevo con un
+      formulario que valida los datos antes de guardarlos, todo sin recargar la página.
+    </p>
+
+    <section class="summary" aria-label="Resumen del catálogo">
+      <article class="metric">
+        <span class="metric-label">Cursos en el catálogo</span>
+        <strong id="course-count">0</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Resultados visibles</span>
+        <strong id="visible-count">0</strong>
+      </article>
+    </section>
+
+    <section class="search-section">
+      <label for="buscador">Buscar por nombre o categoría</label>
+      <input type="search" id="buscador" autocomplete="off" placeholder="Ej: Python, Diseño, Marketing...">
+    </section>
+
+    <section aria-labelledby="catalogo-heading">
+      <h2 id="catalogo-heading">Cursos</h2>
+      <p id="sin-resultados" class="sin-resultados" role="status" hidden>
+        No encontramos cursos que coincidan con tu búsqueda.
+      </p>
+      <div id="course-list" class="course-grid"></div>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Agregar un nuevo curso</h2>
+      <form id="form-curso" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre del curso</label>
+          <input type="text" id="nombre" name="nombre">
+          <span class="error-message" id="error-nombre"></span>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <input type="text" id="categoria" name="categoria">
+          <span class="error-message" id="error-categoria"></span>
+        </div>
+        <div class="campo">
+          <label for="precio">Precio (USD)</label>
+          <input type="number" id="precio" name="precio" min="0" step="0.01">
+          <span class="error-message" id="error-precio"></span>
+        </div>
+        <div class="campo">
+          <label for="duracionHoras">Duración (horas)</label>
+          <input type="number" id="duracionHoras" name="duracionHoras" min="1">
+          <span class="error-message" id="error-duracionHoras"></span>
+        </div>
+        <div class="campo campo-checkbox">
+          <label for="disponible">
+            <input type="checkbox" id="disponible" name="disponible" checked>
+            Disponible para inscribirse
+          </label>
+        </div>
+        <button type="submit">Agregar curso</button>
+        <p id="form-estado" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="footnote">
+      Actividad 03 · las tarjetas, el buscador y el formulario se generan y actualizan con
+      JavaScript, sin recargar la página.
+    </p>
+  </main>
+
+  <script>
+    // Arreglo base: el mismo catálogo de la Actividad 02.
+    let cursos = [
+      { id: 1, nombre: "Diseño web desde cero", categoria: "Diseño", precio: 89, duracionHoras: 18, disponible: true },
+      { id: 2, nombre: "JavaScript práctico", categoria: "Programación", precio: 129, duracionHoras: 24, disponible: true },
+      { id: 3, nombre: "Fotografía para redes", categoria: "Creatividad", precio: 65, duracionHoras: 12, disponible: false },
+      { id: 4, nombre: "Fundamentos de UX/UI", categoria: "Diseño", precio: 110, duracionHoras: 20, disponible: true },
+      { id: 5, nombre: "Excel para negocios", categoria: "Productividad", precio: 75, duracionHoras: 16, disponible: true },
+      { id: 6, nombre: "Marketing digital", categoria: "Marketing", precio: 140, duracionHoras: 22, disponible: false },
+      { id: 7, nombre: "Introducción a Python", categoria: "Programación", precio: 135, duracionHoras: 26, disponible: true },
+      { id: 8, nombre: "Edición de video", categoria: "Creatividad", precio: 95, duracionHoras: 15, disponible: true }
+    ];
+
+    // Referencias del DOM que se reutilizan en varias funciones.
+    const listaCursosEl = document.getElementById("course-list");
+    const sinResultadosEl = document.getElementById("sin-resultados");
+    const buscadorEl = document.getElementById("buscador");
+    const courseCountEl = document.getElementById("course-count");
+    const visibleCountEl = document.getElementById("visible-count");
+    const formEl = document.getElementById("form-curso");
+    const formEstadoEl = document.getElementById("form-estado");
+    const nombreInput = document.getElementById("nombre");
+    const categoriaInput = document.getElementById("categoria");
+    const precioInput = document.getElementById("precio");
+    const duracionInput = document.getElementById("duracionHoras");
+    const disponibleInput = document.getElementById("disponible");
+
+    // --- 1) Render: las tarjetas se construyen con el DOM, no están escritas a mano ---
+    function crearTarjetaCurso(curso) {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "course-card";
+
+      const categoria = document.createElement("span");
+      categoria.className = "course-category";
+      categoria.textContent = curso.categoria;
+
+      const nombre = document.createElement("h3");
+      nombre.textContent = curso.nombre;
+
+      const detalles = document.createElement("div");
+      detalles.className = "course-details";
+      const duracion = document.createElement("span");
+      duracion.textContent = `${curso.duracionHoras} horas`;
+      const precio = document.createElement("strong");
+      precio.textContent = `$${curso.precio.toFixed(2)}`;
+      detalles.append(duracion, precio);
+
+      const estado = document.createElement("span");
+      estado.className = `course-status ${curso.disponible ? "disponible" : "agotado"}`;
+      estado.textContent = curso.disponible ? "Disponible" : "Agotado";
+
+      tarjeta.append(categoria, nombre, detalles, estado);
+      return tarjeta;
+    }
+
+    function renderizarCursos(lista) {
+      listaCursosEl.innerHTML = "";
+      lista.forEach(curso => listaCursosEl.append(crearTarjetaCurso(curso)));
+      sinResultadosEl.hidden = lista.length !== 0;
+      visibleCountEl.textContent = lista.length;
+    }
+
+    // --- 2) Buscador: filtra en tiempo real con el evento input ---
+    function obtenerCursosFiltrados() {
+      const termino = buscadorEl.value.trim().toLowerCase();
+      if (!termino) return cursos;
+      return cursos.filter(curso =>
+        curso.nombre.toLowerCase().includes(termino) ||
+        curso.categoria.toLowerCase().includes(termino)
+      );
+    }
+
+    function actualizarVista() {
+      renderizarCursos(obtenerCursosFiltrados());
+    }
+
+    buscadorEl.addEventListener("input", actualizarVista);
+
+    function actualizarMetricas() {
+      courseCountEl.textContent = cursos.length;
+    }
+
+    // --- 3) Formulario: valida campos vacíos y agrega la tarjeta sin recargar ---
+    function mostrarError(campoId, mensaje) {
+      document.getElementById(`error-${campoId}`).textContent = mensaje;
+      document.getElementById(campoId).classList.add("campo-invalido");
+    }
+
+    function limpiarErrores() {
+      formEl.querySelectorAll(".error-message").forEach(el => (el.textContent = ""));
+      formEl.querySelectorAll(".campo-invalido").forEach(el => el.classList.remove("campo-invalido"));
+    }
+
+    formEl.addEventListener("submit", event => {
+      event.preventDefault(); // nunca recargar la página al enviar el formulario
+      limpiarErrores();
+
+      const nombre = nombreInput.value.trim();
+      const categoria = categoriaInput.value.trim();
+      const precio = precioInput.value;
+      const duracionHoras = duracionInput.value;
+
+      let esValido = true;
+      if (!nombre) {
+        mostrarError("nombre", "Escribe el nombre del curso.");
+        esValido = false;
+      }
+      if (!categoria) {
+        mostrarError("categoria", "Escribe una categoría.");
+        esValido = false;
+      }
+      if (precio === "" || Number(precio) <= 0) {
+        mostrarError("precio", "Indica un precio válido mayor a 0.");
+        esValido = false;
+      }
+      if (duracionHoras === "" || Number(duracionHoras) <= 0) {
+        mostrarError("duracionHoras", "Indica la duración en horas.");
+        esValido = false;
+      }
+
+      if (!esValido) {
+        formEstadoEl.textContent = "Revisa los campos marcados en rojo.";
+        formEstadoEl.className = "form-status error";
+        return;
+      }
+
+      const nuevoCurso = {
+        id: cursos.length ? Math.max(...cursos.map(c => c.id)) + 1 : 1,
+        nombre,
+        categoria,
+        precio: Number(precio),
+        duracionHoras: Number(duracionHoras),
+        disponible: disponibleInput.checked
+      };
+
+      cursos.push(nuevoCurso);
+      formEl.reset();
+      disponibleInput.checked = true;
+      buscadorEl.value = ""; // para que la tarjeta nueva se vea de inmediato
+      actualizarVista();
+      actualizarMetricas();
+      formEstadoEl.textContent = `"${nuevoCurso.nombre}" se agregó correctamente.`;
+      formEstadoEl.className = "form-status success";
+    });
+
+    // --- Estado inicial ---
+    actualizarVista();
+    actualizarMetricas();
+  </script>
+</body>
+</html>
