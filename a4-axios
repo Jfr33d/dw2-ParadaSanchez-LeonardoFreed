@@ -1,255 +1,350 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10172a">
-    <title>Academia Horizonte | Catálogo de cursos</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 04 - Consumo de API con Axios</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 17mm 18mm;
+    }
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            padding: 48px 20px;
-            color: #edf2ff;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background:
-                radial-gradient(circle at 12% 8%, rgba(74, 112, 220, 0.2), transparent 28rem),
-                linear-gradient(145deg, #0b1020, #151a31 60%, #10172a);
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        main {
-            width: min(100%, 1000px);
-            margin: 0 auto;
-        }
+    body {
+      margin: 0;
+      color: #202b40;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
 
-        .eyebrow {
-            margin: 0 0 10px;
-            color: #99adff;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
 
-        h1 {
-            margin: 0;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            letter-spacing: -0.045em;
-        }
+    .cover {
+      min-height: 255mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-        .intro {
-            max-width: 650px;
-            margin: 12px 0 28px;
-            color: #aab5d0;
-            line-height: 1.65;
-        }
+    .kicker {
+      margin-bottom: 10mm;
+      color: #5267d9;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
 
-        .storage-status {
-            margin-bottom: 22px;
-            padding: 13px 16px;
-            border: 1px solid rgba(89, 205, 157, 0.25);
-            border-radius: 12px;
-            color: #9ce8c7;
-            background: rgba(37, 132, 93, 0.12);
-        }
+    h1 {
+      max-width: 150mm;
+      margin-bottom: 7mm;
+      color: #18243b;
+      font-size: 30pt;
+      line-height: 1.15;
+    }
 
-        .storage-status.error {
-            border-color: rgba(255, 121, 121, 0.3);
-            color: #ffb1b1;
-            background: rgba(166, 49, 49, 0.14);
-        }
+    .subtitle {
+      margin-bottom: 17mm;
+      color: #68758c;
+      font-size: 15pt;
+    }
 
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 14px;
-            margin-bottom: 32px;
-        }
+    .meta {
+      display: grid;
+      gap: 5mm;
+      margin-bottom: 16mm;
+      padding: 8mm;
+      border: 1px solid #e3e8f1;
+      border-radius: 4mm;
+      background: #f8f9fc;
+    }
 
-        .metric,
-        .course-card {
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 16px;
-            background: rgba(22, 30, 55, 0.82);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
-        }
+    .meta p {
+      margin: 0;
+    }
 
-        .metric {
-            padding: 19px;
-        }
+    .meta strong {
+      display: inline-block;
+      min-width: 27mm;
+      color: #43516b;
+    }
 
-        .metric-label {
-            display: block;
-            margin-bottom: 8px;
-            color: #9da9c5;
-            font-size: 0.86rem;
-        }
+    .meta a {
+      color: #5267d9;
+      text-decoration: none;
+    }
 
-        .metric strong {
-            font-size: 1.55rem;
-        }
+    .objective {
+      max-width: 155mm;
+      margin-bottom: 16mm;
+      color: #5f6c82;
+      font-size: 11pt;
+      line-height: 1.7;
+    }
 
-        h2 {
-            margin: 0 0 14px;
-            font-size: 1.25rem;
-        }
+    h2 {
+      margin-bottom: 6mm;
+      color: #1d2b45;
+      font-size: 15pt;
+    }
 
-        .course-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
+    .checklist {
+      display: grid;
+      gap: 3mm;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
 
-        .course-card {
-            padding: 18px;
-        }
+    .checklist li {
+      display: flex;
+      gap: 3mm;
+      align-items: baseline;
+    }
 
-        .course-category {
-            display: inline-block;
-            margin-bottom: 12px;
-            padding: 5px 9px;
-            border-radius: 999px;
-            color: #c4ceff;
-            font-size: 0.75rem;
-            font-weight: 700;
-            background: rgba(111, 133, 255, 0.16);
-        }
+    .check {
+      color: #38866d;
+      font-weight: 700;
+    }
 
-        .course-card h3 {
-            margin: 0 0 14px;
-            font-size: 1.05rem;
-        }
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
 
-        .course-details {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            color: #aab5d0;
-            font-size: 0.88rem;
-        }
+    .code-heading {
+      margin-bottom: 2mm;
+      color: #5267d9;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-        .course-details strong {
-            color: #edf2ff;
-        }
+    .code-title {
+      margin-bottom: 5mm;
+      font-size: 19pt;
+    }
 
-        .footnote {
-            margin-top: 20px;
-            color: #818da9;
-            font-size: 0.85rem;
-        }
-    </style>
+    pre {
+      margin: 0;
+      padding: 4mm;
+      border: 1px solid #e5e9f1;
+      border-radius: 3mm;
+      background: #f7f8fb;
+      color: #26354e;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 6.3pt;
+      line-height: 1.15;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .screenshot-title {
+      margin-bottom: 2mm;
+      color: #5267d9;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .screenshot-heading {
+      margin-bottom: 3mm;
+      font-size: 19pt;
+    }
+
+    .screenshot-note {
+      margin-bottom: 7mm;
+      color: #68758c;
+      font-size: 9pt;
+    }
+
+    .screenshot-box {
+      height: 116mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+      margin-bottom: 11mm;
+      border: 1.5px dashed #9ba8c0;
+      border-radius: 3mm;
+      color: #738099;
+      background: #fafbfe;
+      text-align: center;
+    }
+
+    .screenshot-box strong {
+      color: #4a5872;
+      font-size: 11pt;
+    }
+
+    .screenshot-box span {
+      max-width: 115mm;
+      font-size: 9pt;
+    }
+
+    .explanation {
+      padding: 6mm 7mm;
+      border-left: 3px solid #6478e7;
+      background: #f5f6fd;
+    }
+
+    .explanation h2 {
+      margin-bottom: 3mm;
+      font-size: 13pt;
+    }
+
+    .explanation p {
+      margin: 0;
+      color: #56637a;
+      font-size: 9.5pt;
+      line-height: 1.6;
+    }
+
+    .page-number {
+      margin-top: 8mm;
+      color: #8994a8;
+      font-size: 8pt;
+      text-align: right;
+    }
+  </style>
 </head>
 <body>
-    <main>
-        <p class="eyebrow">Academia Horizonte</p>
-        <h1>Catálogo de cursos</h1>
-        <p class="intro">
-            Explora los cursos disponibles. Este ejemplo usa <code>filter</code> para seleccionar,
-            <code>map</code> para preparar la información y <code>reduce</code> para calcular el valor total.
-        </p>
+  <section class="cover">
+    <p class="kicker">Desarrollo Web 2 · Entrega académica</p>
+    <h1>ACTIVIDAD 04</h1>
+    <p class="subtitle">Consumo de API con Axios</p>
 
-        <p id="storage-status" class="storage-status" role="status"></p>
+    <div class="meta">
+      <p><strong>Estudiante:</strong> Apellido Nombre</p>
+      <p><strong>Repositorio:</strong> <a href="https://github.com/usuario/dw2-apellido-nombre">https://github.com/usuario/dw2-apellido-nombre</a></p>
+    </div>
 
-        <section class="summary" aria-label="Resumen de cursos">
-            <article class="metric">
-                <span class="metric-label">Cursos en el catálogo</span>
-                <strong id="course-count">0</strong>
-            </article>
-            <article class="metric">
-                <span class="metric-label">Cursos disponibles (filter)</span>
-                <strong id="available-count">0</strong>
-            </article>
-            <article class="metric">
-                <span class="metric-label">Valor total (reduce)</span>
-                <strong id="total-value">$0</strong>
-            </article>
-        </section>
+    <p class="objective"><strong>Objetivo:</strong> Obtener datos de una API REST de forma asíncrona y mostrarlos controlando la carga y los errores.</p>
 
-        <section aria-labelledby="available-heading">
-            <h2 id="available-heading">Cursos disponibles</h2>
-            <div id="course-list" class="course-grid"></div>
-        </section>
-        <p class="footnote">Los datos del catálogo se guardan en este navegador con localStorage.</p>
-    </main>
+    <h2>1. Checklist</h2>
+    <ul class="checklist">
+      <li><span class="check">[x]</span> Axios con async/await</li>
+      <li><span class="check">[x]</span> Mensaje "Cargando..."</li>
+      <li><span class="check">[x]</span> 10 usuarios con nombre, email y ciudad</li>
+      <li><span class="check">[x]</span> try/catch con mensaje de error visible</li>
+    </ul>
+    <p class="page-number">Actividad 04 · 1</p>
+  </section>
 
-    <script>
-        const cursos = [
-            { id: 1, nombre: "Diseño web desde cero", categoria: "Diseño", precio: 89, duracionHoras: 18, disponible: true },
-            { id: 2, nombre: "JavaScript práctico", categoria: "Programación", precio: 129, duracionHoras: 24, disponible: true },
-            { id: 3, nombre: "Fotografía para redes", categoria: "Creatividad", precio: 65, duracionHoras: 12, disponible: false },
-            { id: 4, nombre: "Fundamentos de UX/UI", categoria: "Diseño", precio: 110, duracionHoras: 20, disponible: true },
-            { id: 5, nombre: "Excel para negocios", categoria: "Productividad", precio: 75, duracionHoras: 16, disponible: true },
-            { id: 6, nombre: "Marketing digital", categoria: "Marketing", precio: 140, duracionHoras: 22, disponible: false },
-            { id: 7, nombre: "Introducción a Python", categoria: "Programación", precio: 135, duracionHoras: 26, disponible: true },
-            { id: 8, nombre: "Edición de video", categoria: "Creatividad", precio: 95, duracionHoras: 15, disponible: true }
-        ];
+  <section class="page-break">
+    <p class="code-heading">2. Código principal</p>
+    <h2 class="code-title">Contenido completo de app.js</h2>
+    <pre>// Referencias a los elementos de la interfaz.
+const userList = document.querySelector("#user-list");
+const loadingMessage = document.querySelector("#loading-message");
+const errorMessage = document.querySelector("#error-message");
+const retryButton = document.querySelector("#retry-button");
+const memberCount = document.querySelector("#member-count");
 
-        const estadoAlmacenamiento = document.getElementById("storage-status");
-        let cursosGuardados = cursos;
+// Construye una tarjeta de usuario usando nodos y texto seguro.
+function crearTarjetaUsuario(usuario) {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "user-card";
 
-        try {
-            localStorage.setItem("academiaHorizonteCursos", JSON.stringify(cursos));
-            const datosGuardados = localStorage.getItem("academiaHorizonteCursos");
+  const avatar = document.createElement("div");
+  avatar.className = "user-avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  avatar.textContent = usuario.name
+    .split(" ")
+    .slice(0, 2)
+    .map((parte) =&gt; parte.charAt(0))
+    .join("")
+    .toUpperCase();
 
-            if (datosGuardados === null) {
-                throw new Error("No se encontraron datos después de guardarlos.");
-            }
+  const detalles = document.createElement("div");
+  detalles.className = "user-details";
 
-            cursosGuardados = JSON.parse(datosGuardados);
-            estadoAlmacenamiento.textContent =
-                "Datos guardados con JSON.stringify y recuperados con JSON.parse desde localStorage.";
-        } catch (error) {
-            estadoAlmacenamiento.textContent =
-                "No se pudo guardar o leer localStorage. Abre este archivo en un navegador con almacenamiento habilitado.";
-            estadoAlmacenamiento.classList.add("error");
-            console.error("Error al usar localStorage:", error);
-        }
+  const nombre = document.createElement("h3");
+  nombre.className = "user-name";
+  nombre.textContent = usuario.name;
 
-        const cursosDisponibles = cursosGuardados.filter(curso => curso.disponible);
-        const resumenCursos = cursosDisponibles.map(curso => ({
-            nombre: curso.nombre,
-            categoria: curso.categoria,
-            precioTexto: `$${curso.precio.toFixed(2)}`,
-            duracionTexto: `${curso.duracionHoras} horas`
-        }));
-        const valorTotal = cursosDisponibles.reduce(
-            (total, curso) => total + curso.precio,
-            0
-        );
+  const correo = document.createElement("a");
+  correo.className = "user-email";
+  correo.href = `mailto:${usuario.email}`;
+  correo.textContent = usuario.email;
 
-        document.getElementById("course-count").textContent = cursosGuardados.length;
-        document.getElementById("available-count").textContent = cursosDisponibles.length;
-        document.getElementById("total-value").textContent = `$${valorTotal.toFixed(2)}`;
+  const ciudad = document.createElement("span");
+  ciudad.className = "user-city";
 
-        const listaCursos = document.getElementById("course-list");
-        resumenCursos.forEach(curso => {
-            const tarjeta = document.createElement("article");
-            tarjeta.className = "course-card";
+  const iconoCiudad = document.createElement("span");
+  iconoCiudad.className = "city-icon";
+  iconoCiudad.setAttribute("aria-hidden", "true");
+  iconoCiudad.textContent = "⌖";
 
-            const categoria = document.createElement("span");
-            categoria.className = "course-category";
-            categoria.textContent = curso.categoria;
+  const nombreCiudad = document.createElement("span");
+  nombreCiudad.textContent = usuario.address.city;
+  ciudad.append(iconoCiudad, nombreCiudad);
+  detalles.append(nombre, correo, ciudad);
+  tarjeta.append(avatar, detalles);
 
-            const nombre = document.createElement("h3");
-            nombre.textContent = curso.nombre;
+  return tarjeta;
+}
 
-            const detalles = document.createElement("div");
-            detalles.className = "course-details";
+// Consulta la API y actualiza los estados de carga, éxito y error.
+async function cargarUsuarios() {
+  loadingMessage.hidden = false;
+  errorMessage.hidden = true;
+  memberCount.hidden = true;
+  userList.replaceChildren();
 
-            const duracion = document.createElement("span");
-            duracion.textContent = curso.duracionTexto;
+  try {
+    const respuesta = await axios.get(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+    const usuarios = respuesta.data;
 
-            const precio = document.createElement("strong");
-            precio.textContent = curso.precioTexto;
+    if (!Array.isArray(usuarios) || usuarios.length !== 10) {
+      throw new Error("La API no devolvió los 10 usuarios esperados.");
+    }
 
-            detalles.append(duracion, precio);
-            tarjeta.append(categoria, nombre, detalles);
-            listaCursos.append(tarjeta);
-        });
-    </script>
+    const tarjetas = usuarios.map(crearTarjetaUsuario);
+    userList.append(...tarjetas);
+    memberCount.textContent = `${usuarios.length} usuarios`;
+    memberCount.hidden = false;
+  } catch (error) {
+    console.error("Error al cargar los usuarios:", error);
+    errorMessage.hidden = false;
+  } finally {
+    loadingMessage.hidden = true;
+  }
+}
+
+// Permite volver a solicitar los datos después de un error.
+retryButton.addEventListener("click", cargarUsuarios);
+cargarUsuarios();</pre>
+    <p class="page-number">Actividad 04 · 2</p>
+  </section>
+
+  <section class="page-break">
+    <p class="screenshot-title">3. Evidencia visual</p>
+    <h2 class="screenshot-heading">Captura de pantalla del resultado</h2>
+    <p class="screenshot-note">Inserta aquí una captura real de la aplicación funcionando. No se incluye una imagen ficticia.</p>
+
+    <div class="screenshot-box">
+      <strong>ESPACIO RESERVADO PARA LA CAPTURA</strong>
+      <span>Toma la captura con la página abierta en Live Server y reemplaza este recuadro pegando la imagen en el documento antes de entregar.</span>
+    </div>
+
+    <div class="explanation">
+      <h2>4. ¿Qué hace el código y qué aprendí?</h2>
+      <p>La aplicación consulta JSONPlaceholder con Axios y async/await, y construye una tarjeta por cada usuario recibido. Mientras espera, presenta el estado de carga; si la petición falla, muestra un aviso y permite reintentar. Aprendí a consumir una API REST y a representar sus datos en el DOM de forma dinámica.</p>
+    </div>
+    <p class="page-number">Actividad 04 · 3</p>
+  </section>
 </body>
 </html>
