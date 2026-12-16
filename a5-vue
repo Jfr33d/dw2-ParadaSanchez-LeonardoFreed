@@ -1,0 +1,81 @@
+<script setup> import { computed, ref } from 'vue' import Tarjeta from './components/Tarjeta.vue'
+// Array de productos de ejemplo, relacionado con la Actividad 02. const productos = ref([   { id: 1, nombre: 'Mouse inalámbrico', categoria: 'Accesorios', precio: 75, stock: 12 },
+  { id: 2, nombre: 'Teclado mecánico', categoria: 'Accesorios', precio: 220, stock: 5 },
+  { id: 3, nombre: 'Audífonos gamer', categoria: 'Audio', precio: 180, stock: 8 },
+  { id: 4, nombre: 'Memoria USB 64 GB', categoria: 'Almacenamiento', precio: 65, stock: 0 },
+  { id: 5, nombre: 'Disco SSD 500 GB', categoria: 'Almacenamiento', precio: 350, stock: 6 },
+  { id: 6, nombre: 'Webcam HD', categoria: 'Video', precio: 150, stock: 4 },
+  { id: 7, nombre: 'Parlante Bluetooth', categoria: 'Audio', precio: 130, stock: 9 },   { id: 8, nombre: 'Cable HDMI', categoria: 'Accesorios', precio: 40, stock: 15 },
+])
+// v-model mantiene sincronizado el texto del buscador. const busqueda = ref('')
+// computed actualiza la lista visible cuando cambia el texto. const productosFiltrados = computed(() => {   const termino = busqueda.value.trim().toLowerCase()   if (!termino) return productos.value
+  return productos.value.filter((producto) =>     producto.nombre.toLowerCase().includes(termino) ||     producto.categoria.toLowerCase().includes(termino),   )
+})
+</script>
+<template>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="brand-mark">TS</div>
+      <div class="hero-copy">
+        <p class="eyebrow">CATÁLOGO DIGITAL</p>
+        <h1>TechStore</h1>
+        <p class="subtitle">Encuentra tus accesorios y equipos tecnológicos.</p>
+      </div>
+      <div class="hero-count">
+        <strong>{{ productosFiltrados.length }}</strong>
+        <span>productos</span>
+      </div>
+    </header>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NUESTRO INVENTARIO</p>
+          <h2 id="catalog-title">Productos destacados</h2>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">■</span>
+          <input             v-model="busqueda"             type="search"
+            placeholder="Buscar por nombre o categoría..."             aria-label="Buscar productos por nombre o categoría"           />
+        </label>
+      </div>
+      <div v-if="productosFiltrados.length" class="products-grid">         <Tarjeta           v-for="producto in productosFiltrados"           :key="producto.id"
+          :nombre="producto.nombre"
+          :categoria="producto.categoria"
+          :precio="producto.precio"           :stock="producto.stock"
+        />
+      </div>
+      <div v-else class="empty-state">
+        <span class="empty-icon">■</span>
+        <h3>No encontramos productos</h3>
+        <p>Prueba con otro nombre o categoría.</p>
+      </div>
+    </section>
+    <footer class="page-footer">
+      <span>TechStore · Actividad 05</span>       <span>Desarrollado con Vue.js + Vite</span>
+    </footer>
+  </main>
+</template>
+<script setup> // Props que recibe la tarjeta desde el componente principal.
+defineProps({   nombre: {     type: String,     required: true,   },   categoria: {     type: String,     required: true,   },   precio: {     type: Number,     required: true,   },   stock: {     type: Number,     required: true,   },
+})
+</script>
+<template>
+  <article class="product-card">
+    <div class="card-top">
+      <span class="category">{{ categoria }}</span>
+      <span class="product-icon" aria-hidden="true">■</span>
+    </div>
+    <h2>{{ nombre }}</h2>
+    <div class="card-bottom">
+      <div>
+        <span class="price-label">Precio</span>
+        <p class="price">Bs {{ precio.toFixed(2) }}</p>
+      </div>
+      <span class="stock" :class="{ 'out-of-stock': stock === 0 }">
+        {{ stock > 0 ? `Stock: ${stock}` : 'Sin stock' }}
+      </span>
+    </div>
+  </article>
+</template>
+Archivo: src/main.js
+import { createApp } from 'vue' import App from './App.vue' import './style.css' createApp(App).mount('#app')
